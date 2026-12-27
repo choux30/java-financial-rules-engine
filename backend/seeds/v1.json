@@ -1,0 +1,140 @@
+{
+  "id": "v1",
+  "start": "2024-01-01",
+  "end": "2026-02-28",
+  "author": "Rowan",
+  "reason": "Initial terms",
+  "rules": [
+    {
+      "kind": "TIER",
+      "type": "Checking",
+      "priority": 100,
+      "citation": "\u00a71.1",
+      "reviewBy": "2028-12-31",
+      "params": {
+        "low": "500",
+        "high": "1500",
+        "first": "7",
+        "second": "4.50",
+        "third": "0"
+      }
+    },
+    {
+      "kind": "PERCENT",
+      "type": "Savings",
+      "priority": 99,
+      "citation": "\u00a71.2",
+      "reviewBy": "2028-12-31",
+      "params": {
+        "rate": "0.005",
+        "floor": "2",
+        "cap": "12"
+      }
+    },
+    {
+      "kind": "FLAT",
+      "type": "Youth",
+      "priority": 98,
+      "citation": "\u00a71.3",
+      "reviewBy": "2028-12-31",
+      "params": {
+        "fee": "0"
+      }
+    },
+    {
+      "kind": "FLAT",
+      "type": "Business",
+      "priority": 97,
+      "citation": "\u00a71.4",
+      "reviewBy": "2028-12-31",
+      "params": {
+        "fee": "10"
+      }
+    },
+    {
+      "kind": "DAILY",
+      "type": "All",
+      "priority": 96,
+      "citation": "\u00a72.1",
+      "reviewBy": "2028-12-31",
+      "params": {
+        "rate": "0.0365"
+      }
+    },
+    {
+      "kind": "WINDOW",
+      "type": "Checking",
+      "priority": 95,
+      "citation": "\u00a73.1",
+      "reviewBy": "2028-12-31",
+      "params": {
+        "base": "1000",
+        "months": "3"
+      }
+    },
+    {
+      "kind": "WINDOW",
+      "type": "Savings",
+      "priority": 94,
+      "citation": "\u00a73.2",
+      "reviewBy": "2028-12-31",
+      "params": {
+        "base": "500",
+        "months": "3"
+      }
+    },
+    {
+      "kind": "WINDOW",
+      "type": "Youth",
+      "priority": 93,
+      "citation": "\u00a73.3",
+      "reviewBy": "2028-12-31",
+      "params": {
+        "base": "100",
+        "months": "3"
+      }
+    },
+    {
+      "kind": "WINDOW",
+      "type": "Business",
+      "priority": 92,
+      "citation": "\u00a73.4",
+      "reviewBy": "2028-12-31",
+      "params": {
+        "base": "2000",
+        "months": "3"
+      }
+    },
+    {
+      "kind": "PRODUCT",
+      "type": "All",
+      "priority": 91,
+      "citation": "\u00a74.1",
+      "reviewBy": "2028-12-31",
+      "params": {
+        "age": "18",
+        "months": "6"
+      }
+    },
+    {
+      "kind": "OPENING",
+      "type": "All",
+      "priority": 90,
+      "citation": "\u00a74.2",
+      "reviewBy": "2028-12-31",
+      "params": {
+        "age": "18"
+      }
+    },
+    {
+      "kind": "REVIEW",
+      "type": "All",
+      "priority": 89,
+      "citation": "\u00a75.1",
+      "reviewBy": "2028-12-31",
+      "params": {
+        "threshold": "3000"
+      }
+    }
+  ]
+}

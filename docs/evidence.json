@@ -1,0 +1,125 @@
+{
+  "notice": "Synthetic accounts and invented policy only",
+  "engine": "1.0.0",
+  "calendar": "US-01",
+  "seed": "grid-01",
+  "metrics": {
+    "abstain": 11,
+    "cases": 155,
+    "corpus": "gold-01",
+    "correct": 11,
+    "engine": "1.0.0",
+    "family": {
+      "Eligibility": [
+        26,
+        26,
+        26
+      ],
+      "Fee": [
+        40,
+        40,
+        40
+      ],
+      "Hold": [
+        25,
+        25,
+        25
+      ],
+      "Interest": [
+        32,
+        32,
+        32
+      ],
+      "Limit": [
+        32,
+        32,
+        32
+      ]
+    },
+    "pass": true,
+    "replayed": 155,
+    "stored": 155
+  },
+  "shadow": {
+    "baseline": "v1",
+    "candidate": "v2",
+    "changed": 2069,
+    "currency": "USD",
+    "effective": "2026-03-01",
+    "evaluations": 25000,
+    "families": {
+      "Fee": 363,
+      "Interest": 0,
+      "Limit": 506,
+      "Eligibility": 1200,
+      "Hold": 0
+    },
+    "goldenChanged": 32,
+    "goldenCompared": 155,
+    "p50Micros": 14,
+    "p95Micros": 80,
+    "p99Micros": 203,
+    "population": 5000,
+    "segments": {
+      "Business": {
+        "accounts": 1250,
+        "delta": "0.00",
+        "gained": 0,
+        "held": 0,
+        "higher": 0,
+        "lost": 300,
+        "lower": 0,
+        "released": 280
+      },
+      "Checking": {
+        "accounts": 1250,
+        "delta": "484.50",
+        "gained": 0,
+        "held": 0,
+        "higher": 363,
+        "lost": 300,
+        "lower": 0,
+        "released": 139
+      },
+      "Savings": {
+        "accounts": 1250,
+        "delta": "0.00",
+        "gained": 0,
+        "held": 0,
+        "higher": 0,
+        "lost": 300,
+        "lower": 0,
+        "released": 75
+      },
+      "Youth": {
+        "accounts": 1250,
+        "delta": "0.00",
+        "gained": 0,
+        "held": 0,
+        "higher": 0,
+        "lost": 300,
+        "lower": 0,
+        "released": 12
+      }
+    },
+    "total": {
+      "accounts": 5000,
+      "delta": "484.50",
+      "gained": 0,
+      "held": 0,
+      "higher": 363,
+      "lost": 1200,
+      "lower": 0,
+      "released": 506
+    }
+  },
+  "auditChainVerified": true,
+  "jvm": {
+    "domain": 160,
+    "properties": 5,
+    "trialsEach": 1000,
+    "integration": 10,
+    "failures": 0,
+    "skips": 0
+  }
+}

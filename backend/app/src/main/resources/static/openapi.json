@@ -1,0 +1,1118 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Clausework \u2022 synthetic decisions",
+    "version": "1.0.0",
+    "description": "Invented terms only. Use demo-reader for public reads and synthetic evaluations. The private writer key permits administration."
+  },
+  "paths": {
+    "/rule-sets": {
+      "get": {
+        "summary": "Read version history",
+        "security": [
+          {
+            "writer": []
+          },
+          {
+            "reader": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Synthetic result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Registry"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Key required"
+          },
+          "403": {
+            "description": "Writer required"
+          },
+          "422": {
+            "description": "Invalid record or transition"
+          }
+        }
+      }
+    },
+    "/rule-versions/{id}": {
+      "get": {
+        "summary": "Inspect clauses",
+        "security": [
+          {
+            "writer": []
+          },
+          {
+            "reader": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Synthetic result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Version"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Key required"
+          },
+          "403": {
+            "description": "Writer required"
+          },
+          "422": {
+            "description": "Invalid record or transition"
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/rule-versions": {
+      "post": {
+        "summary": "Author an immutable draft",
+        "security": [
+          {
+            "writer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Synthetic result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Version"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Key required"
+          },
+          "403": {
+            "description": "Writer required"
+          },
+          "422": {
+            "description": "Invalid record or transition"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Policy"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/rule-versions/{id}/transition": {
+      "post": {
+        "summary": "Advance workflow or restore a superseded version",
+        "security": [
+          {
+            "writer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Synthetic result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Version"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Key required"
+          },
+          "403": {
+            "description": "Writer required"
+          },
+          "422": {
+            "description": "Invalid record or transition"
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Transition"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/decisions/{id}/context": {
+      "get": {
+        "summary": "Read frozen policy and calendar",
+        "security": [
+          {
+            "writer": []
+          },
+          {
+            "reader": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Synthetic result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Key required"
+          },
+          "403": {
+            "description": "Writer required"
+          },
+          "422": {
+            "description": "Invalid record or transition"
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ]
+      }
+    },
+    "/decisions": {
+      "get": {
+        "summary": "List synthetic decisions",
+        "security": [
+          {
+            "writer": []
+          },
+          {
+            "reader": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Synthetic result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Stored"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Key required"
+          },
+          "403": {
+            "description": "Writer required"
+          },
+          "422": {
+            "description": "Invalid record or transition"
+          }
+        }
+      }
+    },
+    "/decisions/{id}": {
+      "get": {
+        "summary": "Inspect snapshot",
+        "security": [
+          {
+            "writer": []
+          },
+          {
+            "reader": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Synthetic result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Stored"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Key required"
+          },
+          "403": {
+            "description": "Writer required"
+          },
+          "422": {
+            "description": "Invalid record or transition"
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ]
+      }
+    },
+    "/decisions/evaluate": {
+      "post": {
+        "summary": "Evaluate a synthetic snapshot (corrections require writer)",
+        "security": [
+          {
+            "writer": []
+          },
+          {
+            "reader": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Synthetic result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Stored"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Key required"
+          },
+          "403": {
+            "description": "Writer required"
+          },
+          "422": {
+            "description": "Invalid record or transition"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Evaluation"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/decisions/{id}/replay": {
+      "post": {
+        "summary": "Re-evaluate a stored snapshot",
+        "security": [
+          {
+            "writer": []
+          },
+          {
+            "reader": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Synthetic result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Replay"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Key required"
+          },
+          "403": {
+            "description": "Writer required"
+          },
+          "422": {
+            "description": "Invalid record or transition"
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ]
+      }
+    },
+    "/decisions/compare": {
+      "post": {
+        "summary": "Force a comparison version",
+        "security": [
+          {
+            "writer": []
+          },
+          {
+            "reader": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Synthetic result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Decision"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Key required"
+          },
+          "403": {
+            "description": "Writer required"
+          },
+          "422": {
+            "description": "Invalid record or transition"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Comparison"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/shadow-runs": {
+      "get": {
+        "summary": "List report IDs",
+        "security": [
+          {
+            "writer": []
+          },
+          {
+            "reader": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Synthetic result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Key required"
+          },
+          "403": {
+            "description": "Writer required"
+          },
+          "422": {
+            "description": "Invalid record or transition"
+          }
+        }
+      },
+      "post": {
+        "summary": "Measure proposed terms",
+        "security": [
+          {
+            "writer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Synthetic result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Run"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Key required"
+          },
+          "403": {
+            "description": "Writer required"
+          },
+          "422": {
+            "description": "Invalid record or transition"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Shadow"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/shadow-runs/{id}": {
+      "get": {
+        "summary": "Inspect population impact",
+        "security": [
+          {
+            "writer": []
+          },
+          {
+            "reader": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Synthetic result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Run"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Key required"
+          },
+          "403": {
+            "description": "Writer required"
+          },
+          "422": {
+            "description": "Invalid record or transition"
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ]
+      }
+    },
+    "/metrics": {
+      "get": {
+        "summary": "List corpus runs",
+        "security": [
+          {
+            "writer": []
+          },
+          {
+            "reader": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Synthetic result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Key required"
+          },
+          "403": {
+            "description": "Writer required"
+          },
+          "422": {
+            "description": "Invalid record or transition"
+          }
+        }
+      },
+      "post": {
+        "summary": "Recheck corpus and replay",
+        "security": [
+          {
+            "writer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Synthetic result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Key required"
+          },
+          "403": {
+            "description": "Writer required"
+          },
+          "422": {
+            "description": "Invalid record or transition"
+          }
+        }
+      }
+    },
+    "/audit": {
+      "get": {
+        "summary": "Verify the event chain",
+        "security": [
+          {
+            "writer": []
+          },
+          {
+            "reader": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Synthetic result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Audit"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Key required"
+          },
+          "403": {
+            "description": "Writer required"
+          },
+          "422": {
+            "description": "Invalid record or transition"
+          }
+        }
+      }
+    },
+    "/exports/decisions.json": {
+      "get": {
+        "summary": "Export synthetic decisions with policy and calendar",
+        "security": [
+          {
+            "writer": []
+          },
+          {
+            "reader": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Synthetic result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Export"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Key required"
+          },
+          "403": {
+            "description": "Writer required"
+          },
+          "422": {
+            "description": "Invalid record or transition"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "reader": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-API-Key"
+      },
+      "writer": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-API-Key"
+      }
+    },
+    "schemas": {
+      "Input": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string"
+          },
+          "action": {
+            "type": "string"
+          },
+          "asOf": {
+            "type": "string",
+            "format": "date"
+          },
+          "type": {
+            "type": "string"
+          },
+          "currency": {
+            "type": "string"
+          },
+          "opening": {
+            "type": "string"
+          },
+          "migrations": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Migration"
+            }
+          },
+          "balance": {
+            "type": "string",
+            "pattern": "^[0-9]{1,7}(\\.[0-9]{1,2})?$"
+          },
+          "amount": {
+            "type": "string",
+            "pattern": "^[0-9]{1,7}(\\.[0-9]{1,2})?$"
+          },
+          "daily": {
+            "type": "string",
+            "pattern": "^[0-9]{1,7}(\\.[0-9]{1,2})?$"
+          },
+          "monthly": {
+            "type": "string",
+            "pattern": "^[0-9]{1,7}(\\.[0-9]{1,2})?$"
+          },
+          "window": {
+            "type": "string",
+            "format": "date"
+          },
+          "time": {
+            "type": "string",
+            "format": "time"
+          },
+          "months": {
+            "type": "integer"
+          },
+          "age": {
+            "type": "integer"
+          },
+          "verified": {
+            "type": "boolean"
+          },
+          "flagged": {
+            "type": "boolean"
+          },
+          "since": {
+            "type": "string",
+            "format": "date"
+          },
+          "product": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "Migration": {
+        "type": "object",
+        "properties": {
+          "on": {
+            "type": "string",
+            "format": "date"
+          },
+          "version": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "Amount": {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string",
+            "pattern": "^[0-9]{1,7}(\\.[0-9]{1,2})?$"
+          },
+          "currency": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "Decision": {
+        "type": "object",
+        "properties": {
+          "version": {
+            "type": "string"
+          },
+          "calendar": {
+            "type": "string"
+          },
+          "engine": {
+            "type": "string"
+          },
+          "outcome": {
+            "type": "string"
+          },
+          "amount": {
+            "$ref": "#/components/schemas/Amount"
+          },
+          "rule": {
+            "type": "string"
+          },
+          "trigger": {
+            "type": "string"
+          },
+          "answer": {
+            "type": "string"
+          },
+          "trace": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Step"
+            }
+          }
+        },
+        "additionalProperties": false
+      },
+      "Step": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string"
+          },
+          "citation": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "Stored": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "title": {
+            "type": "string"
+          },
+          "input": {
+            "$ref": "#/components/schemas/Input"
+          },
+          "result": {
+            "$ref": "#/components/schemas/Decision"
+          },
+          "inputHash": {
+            "type": "string"
+          },
+          "actor": {
+            "type": "string"
+          },
+          "supersedes": {
+            "type": "integer"
+          },
+          "reason": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "Rule": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          },
+          "priority": {
+            "type": "integer"
+          },
+          "citation": {
+            "type": "string"
+          },
+          "reviewBy": {
+            "type": "string",
+            "format": "date"
+          },
+          "params": {
+            "type": "object"
+          }
+        },
+        "additionalProperties": false
+      },
+      "Policy": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "start": {
+            "type": "string",
+            "format": "date"
+          },
+          "end": {
+            "type": "string",
+            "format": "date"
+          },
+          "author": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          },
+          "rules": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Rule"
+            }
+          }
+        },
+        "additionalProperties": false
+      },
+      "Version": {
+        "type": "object",
+        "properties": {
+          "spec": {
+            "$ref": "#/components/schemas/Policy"
+          },
+          "state": {
+            "type": "string"
+          },
+          "approver": {
+            "type": "string"
+          },
+          "shadowReady": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "Evaluation": {
+        "type": "object",
+        "properties": {
+          "input": {
+            "$ref": "#/components/schemas/Input"
+          },
+          "actor": {
+            "type": "string"
+          },
+          "supersedes": {
+            "type": "integer"
+          },
+          "reason": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "Comparison": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "version": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "Transition": {
+        "type": "object",
+        "properties": {
+          "state": {
+            "type": "string"
+          },
+          "actor": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          },
+          "effective": {
+            "type": "string",
+            "format": "date"
+          }
+        },
+        "additionalProperties": false
+      },
+      "Shadow": {
+        "type": "object",
+        "properties": {
+          "candidate": {
+            "type": "string"
+          },
+          "actor": {
+            "type": "string"
+          },
+          "effective": {
+            "type": "string",
+            "format": "date"
+          }
+        },
+        "additionalProperties": false
+      },
+      "Replay": {
+        "type": "object",
+        "properties": {
+          "identical": {
+            "type": "boolean"
+          },
+          "result": {
+            "$ref": "#/components/schemas/Decision"
+          }
+        },
+        "additionalProperties": false
+      },
+      "Run": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "report": {
+            "type": "object"
+          },
+          "actor": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "Audit": {
+        "type": "object",
+        "properties": {
+          "events": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "verified": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "Registry": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "versions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Version"
+            }
+          },
+          "history": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          }
+        },
+        "additionalProperties": false
+      },
+      "Export": {
+        "type": "object",
+        "properties": {
+          "notice": {
+            "type": "string"
+          },
+          "engine": {
+            "type": "string"
+          },
+          "seed": {
+            "type": "string"
+          },
+          "corpus": {
+            "type": "string"
+          },
+          "decisions": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  }
+}
