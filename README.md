@@ -2,6 +2,8 @@ This is a decision and explanation aid built on synthetic accounts and invented 
 
 # Clausework
 
+Demo: full service runs locally (see Quick start). No hosted demo.
+
 A reviewer sees a USD 4.50 fee on an account with an average balance of USD 812.40. The current schedule says USD 6.00. Both calculations are correct. The account kept its opening terms, and the version history explains why.
 
 The same policy change makes 1,200 of 5,000 synthetic applicants ineligible. Clausework counts them before activation, then checks the forecast against the activated version. Each change links the decision to the specific terms, inputs and calculation.
